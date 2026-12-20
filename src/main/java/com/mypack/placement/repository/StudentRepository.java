@@ -23,9 +23,14 @@ public interface StudentRepository extends JpaRepository<Student,Integer> {
 
     Page<Student> findAll(Pageable pageable);
 
-    Page<Student> findByBranchAndCgpaGreaterThanEqual(
-            String branch,
-            double cgpa,
+    @Query("""
+               SELECT s FROM Student s 
+               WHERE (:branch IS NULL OR s.branch= :branch)
+               AND (:cgpa IS NULL OR s.cgpa>=:cgpa)   
+             """)
+    Page<Student> filterStudents(
+            @Param("branch")String branch,
+            @Param("cgpa") Double cgpa,
             Pageable pageable
     );
 
