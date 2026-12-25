@@ -3,7 +3,7 @@ package com.mypack.placement.dto;
 public class StudentResponse {
     long id;
     String name,branch,email;
-    double cgpa;
+    Double cgpa;
 
     public StudentResponse() {
     }
@@ -40,11 +40,11 @@ public class StudentResponse {
         this.email = email;
     }
 
-    public double getCgpa() {
+    public Double getCgpa() {
         return cgpa;
     }
 
-    public void setCgpa(double cgpa) {
+    public void setCgpa(Double cgpa) {
         this.cgpa = cgpa;
     }
 }

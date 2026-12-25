@@ -13,7 +13,7 @@ public class Student {
     private String name;
     @Column(name="branch",length =50)
     private String branch;
-    @Column(name="email",length=100)
+    @Column(name="email",length=100,unique = true)
     private String email;
 
     public String getEmail() {
@@ -24,7 +24,7 @@ public class Student {
         this.email = email;
     }
     @Column(name="cgpa")
-    private double cgpa;
+    private Double cgpa;
 
     public Student() {
     }
@@ -41,7 +41,7 @@ public class Student {
         this.branch = branch;
     }
 
-    public void setCgpa(double cgpa) {
+    public void setCgpa(Double cgpa) {
         this.cgpa = cgpa;
     }
 
@@ -57,11 +57,11 @@ public class Student {
         return branch;
     }
 
-    public double getCgpa() {
+    public Double getCgpa() {
         return cgpa;
     }
 
-    public Student(int id, String name, String branch, String email, double cgpa) {
+    public Student(int id, String name, String branch, String email, Double cgpa) {
         this.id = id;
         this.name = name;
         this.branch = branch;

@@ -9,8 +9,6 @@ import org.springframework.web.bind.annotation.*;
 import com.mypack.placement.dto.StudentRequest;
 import com.mypack.placement.dto.StudentResponse;
 
-import java.util.List;
-
 @RestController
 public class StudentController {
     private final StudentService service;
@@ -19,10 +17,6 @@ public class StudentController {
         this.service = service;
     }
 
-    @GetMapping("/branch/{branch}")
-    public List<StudentResponse> getStudentsByBranch(@PathVariable String branch){
-        return service.getStudentsByBranch(branch);
-    }
 
     @GetMapping("/students/{id}")
     public StudentResponse getStudentById(@PathVariable int id){
@@ -30,13 +24,27 @@ public class StudentController {
     }
     @GetMapping("/students")
     public Page<StudentResponse> filterStudents(
+            @RequestParam(required = false)String name,
             @RequestParam(required=false)String branch,
             @RequestParam(required = false)Double cgpa,
             @RequestParam(defaultValue = "0")int page,
             @RequestParam(defaultValue = "5")int size,
             @RequestParam(defaultValue = "cgpa" )String sortBy){
+
+        if (!(sortBy.equals("id") || sortBy.equals("name") ||
+                sortBy.equals("branch") || sortBy.equals("cgpa"))) {
+            throw new IllegalArgumentException("Invalid sort field");
+        }
+        if (page < 0) {
+            throw new IllegalArgumentException("Page cannot be negative");
+        }
+
+        if (size <= 0 || size > 100) {
+            throw new IllegalArgumentException("Size must be between 1 and 100");
+        }
+
         Pageable pageable= PageRequest.of(page,size, Sort.by(sortBy).descending());
-        return service.filterStudents(branch,cgpa,pageable);
+        return service.filterStudents(name,branch,cgpa,pageable);
     }
 
     @PostMapping("/students")
@@ -50,23 +58,7 @@ public class StudentController {
             @Valid @RequestBody CgpaUpdateRequest request) {
         return service.updateStudentCgpa(id, request);
     }
-    @GetMapping("/students/cgpa/{cgpa}")
-    public List<StudentResponse> findByCgpaGreaterThan(@PathVariable double cgpa){
-        return service.findByCgpaGreaterThan(cgpa);
-    }
-    @GetMapping("/students/name/{name}")
-    public List<StudentResponse> findByNameContainingIgnoreCase(@PathVariable String name){
-        return service.findByNameContainingIgnoreCase(name);
-    }
 
-
-    @GetMapping("/students/filter")
-    public List<StudentResponse> getStudentsByBranchAndCgpa(
-            @RequestParam String branch,
-            @RequestParam double cgpa) {
-
-        return service.getStudentsByBranchAndCgpa(branch, cgpa);
-    }
 
     @DeleteMapping("/students/{id}")
     public void deleteStudent(@PathVariable int id){
