@@ -1,19 +1,36 @@
+
 package com.mypack.placement.dto;
 
-import com.mypack.placement.model.Student;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.*;
 
 public class StudentRequest {
-    @NotBlank
-    String name;
 
     @NotBlank
-    String branch;
+    private String name;
+
+    @NotBlank
+    private String branch;
 
     @NotBlank
     @Email
-    String email;
+    private String email;
+
+    @NotBlank
+    private String rollNumber;
+
+    @NotNull
+    @Positive
+    private Integer graduationYear;
+
+    @NotNull
+    @Min(0)
+    private Integer activeBacklogs;
+
+    private String phone;
+    private String resumeUrl;
+
+    public StudentRequest() {
+    }
 
     public String getName() {
         return name;
@@ -39,6 +56,43 @@ public class StudentRequest {
         this.email = email;
     }
 
-    public StudentRequest() {
+    public String getRollNumber() {
+        return rollNumber;
+    }
+
+    public void setRollNumber(String rollNumber) {
+        this.rollNumber = rollNumber;
+    }
+
+    public Integer getGraduationYear() {
+        return graduationYear;
+    }
+
+    public void setGraduationYear(Integer graduationYear) {
+        this.graduationYear = graduationYear;
+    }
+
+    public Integer getActiveBacklogs() {
+        return activeBacklogs;
+    }
+
+    public void setActiveBacklogs(Integer activeBacklogs) {
+        this.activeBacklogs = activeBacklogs;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public String getResumeUrl() {
+        return resumeUrl;
+    }
+
+    public void setResumeUrl(String resumeUrl) {
+        this.resumeUrl = resumeUrl;
     }
 }

@@ -9,8 +9,8 @@ import com.mypack.placement.repository.StudentRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.*;
 import org.springframework.data.domain.Pageable;
+import java.time.LocalDateTime;
 
 @Service
 public class StudentService {
@@ -19,13 +19,23 @@ public class StudentService {
         this.studentRepository=studentRepository;
     }
 
-    private StudentResponse convertToResponse(Student s){
+    private StudentResponse convertToResponse(Student s) {
         StudentResponse response = new StudentResponse();
+
         response.setId(s.getId());
         response.setName(s.getName());
         response.setBranch(s.getBranch());
         response.setEmail(s.getEmail());
+        response.setRollNumber(s.getRollNumber());
         response.setCgpa(s.getCgpa());
+        response.setCgpaVerified(s.isCgpaVerified());
+        response.setActiveBacklogs(s.getActiveBacklogs());
+        response.setGraduationYear(s.getGraduationYear());
+        response.setPhone(s.getPhone());
+        response.setResumeUrl(s.getResumeUrl());
+        response.setCreatedAt(s.getCreatedAt());
+        response.setActive(s.isActive());
+
         return response;
     }
     public StudentResponse getStudentById(int id) {
@@ -40,6 +50,14 @@ public class StudentService {
         student.setName(studentRequest.getName());
         student.setBranch(studentRequest.getBranch());
         student.setEmail(studentRequest.getEmail());
+        student.setRollNumber(studentRequest.getRollNumber());
+        student.setActive(true);
+        student.setActiveBacklogs(studentRequest.getActiveBacklogs());
+        student.setCreatedAt(LocalDateTime.now());
+        student.setGraduationYear(studentRequest.getGraduationYear());
+        student.setPhone(studentRequest.getPhone());
+        student.setResumeUrl(studentRequest.getResumeUrl());
+
         Student savedStudent = studentRepository.save(student);
         return convertToResponse(savedStudent);
     }
@@ -50,6 +68,7 @@ public class StudentService {
                 orElseThrow(()->new StudentNotFoundException(id));
         // lambda operator bcoz if u write new Excpetion() directly it executes instantly creating unnecessary exception objects , waste fo memory
         s.setCgpa(request.getCgpa());
+        s.setCgpaVerified(true);
         return convertToResponse(s);
     }
 
