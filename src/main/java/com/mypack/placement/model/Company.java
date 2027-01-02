@@ -5,9 +5,11 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import org.hibernate.mapping.PrimaryKey;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name="companies")
 public class Company {
@@ -58,6 +60,9 @@ public class Company {
 
     @Column(name="created_at",nullable = false)
     private LocalDateTime createdAt;
+
+    @OneToMany(mappedBy = "company")
+    private List<Drive> drives=new ArrayList<Drive>();
 
     public boolean isActive() {
         return active;
@@ -156,6 +161,15 @@ public class Company {
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
     }
+
+    public List<Drive> getDrives() {
+        return drives;
+    }
+
+     public void addDrive(Drive drive){
+        this.drives.add(drive);
+        drive.setCompany(this);
+     }
 
     @PrePersist
     public void onCreate(){
